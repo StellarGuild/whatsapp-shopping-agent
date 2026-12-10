@@ -1,0 +1,23 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+
+# Python and local development
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local runtime data
+*.log
+*.sqlite3
+.DS_Store
+Thumbs.db
