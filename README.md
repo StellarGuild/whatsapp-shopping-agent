@@ -16,10 +16,11 @@ Status: day-one product planning. No application or live integrations have been 
 ## Day-one documents
 
 - [MVP scope and acceptance criteria](docs/mvp.md)
-- [20 evaluation conversations](docs/example-conversations.md)
+- [28 evaluation conversations](docs/example-conversations.md)
 - [Store access investigation](docs/data-sources.md)
 - [WhatsApp onboarding checklist](docs/whatsapp-onboarding.md)
 - [Day-one status and remaining decisions](docs/day-01.md)
+- [Today's execution plan](docs/today-plan.md)
 
 ## First release milestone
 
