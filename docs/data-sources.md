@@ -1,6 +1,10 @@
 # Store access investigation
 
-Reviewed: 2026-12-10 using public web retrieval and official documentation search. All categories and all three stores are requested. No adapter is implemented. Indexed/cached retrieval does not establish a working live backend integration or current stock/price.
+Updated: 2026-12-10 after direct backend validation. See [live validation and reproduction steps](store-access-validation.md) for the current result: Cetrogar sitemap keyword discovery plus details succeeded twice across three product types; Frávega direct access and Mercado Libre unauthenticated search returned HTTP 403. A probe is implemented; no production adapter is complete.
+
+## Earlier preliminary research
+
+The findings below are the earlier indexed-web investigation and are retained as history. The live report supersedes its unresolved robots.txt and backend-access observations. Indexed/cached retrieval alone does not establish a working live backend integration or current stock/price.
 
 ## Findings
 

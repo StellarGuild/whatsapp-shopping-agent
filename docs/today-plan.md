@@ -22,12 +22,12 @@ Start the account-specific WhatsApp checklist in whatsapp-onboarding.md when rea
 
 ## Acceptance for today's live milestone
 
-- [ ] A real query discovers product URLs through a validated access method for at least one store.
-- [ ] Product details yield original price/currency where exposed, exact variant/condition when known, source URL, retrieval time, and honest unknown values.
-- [ ] Several product categories exercise the generic schema; no single-category allowlist is introduced.
+- [x] A real query discovers product URLs through a technically validated method for one store (Cetrogar sitemap keywords; two independent runs).
+- [x] Product details yield original price/currency, title/SKU, published condition, source URL, retrieval time, and honest unknown values in the probe.
+- [x] Audio, appliances, and furniture exercise the probe; no single-category allowlist is introduced. All-category coverage is not yet proven.
 - [ ] Failures, source-not-configured, no matches, and stale data are distinct.
-- [ ] Access findings are recorded for all three stores, even when some are blocked.
-- [ ] Focused verification and local run instructions are recorded.
+- [x] Access findings are recorded for all three stores, even when some are blocked.
+- [x] Five offline checks, live reports, and local run instructions are recorded in store-access-validation.md.
 
 ## Decisions still open
 
