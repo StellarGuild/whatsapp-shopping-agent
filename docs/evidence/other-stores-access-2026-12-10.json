@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-10T14:43:44.657510+00:00",
+  "checks": [
+    {
+      "check": "fravega_homepage",
+      "url": "https://www.fravega.com/",
+      "requested_at": "2026-12-10T14:43:42.440673+00:00",
+      "authentication": "none",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "check": "fravega_robots",
+      "url": "https://www.fravega.com/robots.txt",
+      "requested_at": "2026-12-10T14:43:43.146120+00:00",
+      "authentication": "none",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "check": "mercadolibre_search_without_credentials",
+      "url": "https://api.mercadolibre.com/sites/MLA/search?q=auriculares&limit=1",
+      "requested_at": "2026-12-10T14:43:43.890576+00:00",
+      "authentication": "none",
+      "status": 403,
+      "error": "HTTP 403"
+    }
+  ],
+  "interpretation": "Observed environment-specific outcomes, not proof of universal denial or a particular root cause"
+}

@@ -10,7 +10,7 @@ Date: 2026-12-10.
 - Set Argentina as the working validation market inferred from the selected storefronts. Other countries need separate validation.
 - Documented MVP behavior, generic product/offer data, agent responsibilities, acceptance criteria, and currency rules.
 - Wrote 28 evaluation cases covering multiple categories, optional budgets, variants/condition, follow-ups, currency ambiguity, stale data, and failures.
-- Investigated all three sources and recorded evidence and limitations. Three Cetrogar details pages were inspected; Frávega details and Mercado Libre listing access remain unvalidated.
+- Investigated all three sources. Direct Cetrogar sitemap keyword discovery/details succeeded in two independent runs across audio, appliances, and furniture. Frávega direct requests and Mercado Libre unauthenticated API search returned HTTP 403; access blockers are recorded in store-access-validation.md.
 - Reviewed official WhatsApp setup references and prepared an account-owner checklist.
 - Added README navigation and credential/runtime ignore rules.
 
@@ -18,9 +18,9 @@ Date: 2026-12-10.
 
 | Item | Why it remains | Next action |
 | --- | --- | --- |
-| Mercado Libre access | Crawler restrictions; authenticated API examples; credentials not tested | Validate authorized application/API access and listing permissions |
-| Frávega access | Catalog visible; supported backend discovery/details method unresolved | Review conditions, select allowed method, inspect three product pages |
-| Cetrogar discovery | Product samples visible; search and robots retrieval failed | Identify supported discovery/access method and conditions |
+| Mercado Libre access | Direct official search returned HTTP 403 without credentials; authenticated access untested | Validate authorized application/API access and listing permissions |
+| Frávega access | Direct homepage and robots requests returned HTTP 403 despite earlier indexed visibility | Establish supported/authorized feed, API, or access method |
+| Cetrogar production adapter | Reproducible public sitemap discovery/details proven, not native search | Review usage conditions, add caching/deadlines and relevance handling |
 | Multi-category coverage | Product scope is broad; sample inspection is not exhaustive | Add category-diverse adapter checks and flexible attributes |
 | Response language(s) | Not specified | Spanish suggested for Argentine pilot; keep configurable |
 | WhatsApp owner setup | No account sign-in/verification performed | Follow whatsapp-onboarding.md and record account-specific requirements |
@@ -32,15 +32,15 @@ Date: 2026-12-10.
 - [x] Region, currencies, all categories, and three stores recorded.
 - [x] Preliminary source investigation and limitations documented.
 - [x] Concrete access outcomes and next validation actions documented for all three stores; live integration remains unvalidated.
-- [ ] A reproducible local search/details proof of concept works for at least one store (next technical milestone).
+- [x] A reproducible local keyword-discovery/details proof of concept works for at least one store: Cetrogar, two runs, three product types.
 - [ ] Owner onboarding started and pending requirements recorded.
 
-Documentation and preliminary research are complete. Live source validation and WhatsApp account setup remain incomplete; no application or store integration has been implemented. All three adapters are required for the eventual MVP; their simultaneous completion is not a prerequisite for starting local development.
+Documentation, preliminary research, and the first technical access milestone are complete. A local probe and five offline tests now exist. Full store integrations, automated-use eligibility, and WhatsApp account setup remain incomplete. All three adapters are required for the eventual MVP; their simultaneous completion is not a prerequisite for starting local development.
 
 ## Next implementation task
 
-Follow [today's execution plan](today-plan.md): timebox access checks for all three stores, build a minimal local project with generic product/offer models and three adapter interfaces, then prove live search/details on the first accessible source. Keep category attributes extensible and credentials outside Git. Build the FastAPI foundation around the proven retrieval flow. Do not claim live support for unvalidated sources.
+Build the Python/FastAPI foundation around the proven Cetrogar retrieval flow, with generic product/offer models and three adapter interfaces. Add caching, candidate relevance checks, and explicit blocked/not-configured source states. Keep category attributes extensible and credentials outside Git. Do not claim live support for unvalidated sources.
 
 ## Requirements review additions
 
-Added explicit behavior for optional budgets, variants and condition, source failures versus no results, stale data, proposed language defaults, bounded search execution, unbiased ranking, and reset versus deletion. Execution limits and language defaults are proposals; provider, spending, retention, and conversion decisions remain open. No fresh store-access checks or application tests were run as part of this documentation review.
+Added explicit behavior for optional budgets, variants and condition, source failures versus no results, stale data, proposed language defaults, bounded search execution, unbiased ranking, and reset versus deletion. Execution limits and language defaults are proposals; provider, spending, retention, and conversion decisions remain open. The later access-validation task ran live checks and five offline probe tests; the 28 full chatbot scenarios remain unexecuted.

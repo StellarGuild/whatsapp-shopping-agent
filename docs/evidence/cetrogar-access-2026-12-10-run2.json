@@ -1,0 +1,320 @@
+{
+  "started_at": "2026-12-10T14:43:29.570517+00:00",
+  "method": "sitemap slug-keyword discovery + public HTML details",
+  "results": [
+    {
+      "query": "auricular jbl",
+      "candidate_count": 18,
+      "offers": [
+        {
+          "store": "cetrogar",
+          "source_url": "https://www.cetrogar.com.ar/auricular-vincha-jbl-tune-780nc-negro-au3588/p",
+          "retrieved_at": "2026-12-10T14:43:41.800881+00:00",
+          "title": "Auricular Vincha JBL Tune 780NC Negro",
+          "sku": "14105",
+          "reference_id": "AU3588",
+          "brand": "JBL",
+          "seller": "Cetrogar",
+          "category": "Tecnología",
+          "specifications": {
+            "Material": [
+              "Plástico"
+            ],
+            "Bluetooth": [
+              "Sí"
+            ],
+            "Cancelación de ruido": [
+              "Sí"
+            ],
+            "Tipo de producto": [
+              "Auriculares"
+            ],
+            "Modelo": [
+              "JBL Tune780NC - Wireless Over Ear Headphones"
+            ],
+            "Color": [
+              "Negro"
+            ],
+            "Dimensiones": [
+              "20.5 x 5.6 x 22.3 cm"
+            ]
+          },
+          "price": "206999",
+          "currency": "ARS",
+          "availability": "https://schema.org/InStock",
+          "condition": "https://schema.org/NewCondition",
+          "price_valid_until": "2027-01-01T02:59:59Z",
+          "shipping_cost": null,
+          "destination_eligibility": null,
+          "evidence_method": "public HTML Product JSON-LD; matching-SKU page state",
+          "limitations": [
+            "Store-reported availability; not checkout verification",
+            "Shipping and destination eligibility unknown"
+          ]
+        }
+      ],
+      "detail_failures": [],
+      "status": "validated"
+    },
+    {
+      "query": "heladera",
+      "candidate_count": 146,
+      "offers": [
+        {
+          "store": "cetrogar",
+          "source_url": "https://www.cetrogar.com.ar/heladera-side-by-side-samsung-rf44a5102s9-431l-plateada-inverter-lb4211/p",
+          "retrieved_at": "2026-12-10T14:43:43.097484+00:00",
+          "title": "Heladera Side by Side Samsung RF44A5102S9 431L plateada Inverter",
+          "sku": "8234",
+          "reference_id": "LB4211",
+          "brand": "Samsung",
+          "seller": "Cetrogar",
+          "category": "Electrodomésticos",
+          "specifications": {
+            "Tecnología Inverter": [
+              "Sí"
+            ],
+            "Eficiencia energética": [
+              "C"
+            ],
+            "No Frost": [
+              "Sí"
+            ],
+            "Tipo de producto": [
+              "Heladeras con freezer"
+            ],
+            "Modelo": [
+              "RF44A5102S9"
+            ],
+            "Capacidad total útil": [
+              "431 L"
+            ],
+            "Altura": [
+              "177.8 cm"
+            ],
+            "Ancho": [
+              "81.6 cm"
+            ],
+            "Largo": [
+              "62.2 cm"
+            ],
+            "Color": [
+              "Inoxidable"
+            ],
+            "Con freezer": [
+              "Sí"
+            ],
+            "Peso": [
+              "96 kg"
+            ],
+            "Origen": [
+              "Tailandia"
+            ],
+            "Garantía del proveedor": [
+              "12 meses"
+            ]
+          },
+          "price": "2939999",
+          "currency": "ARS",
+          "availability": "https://schema.org/InStock",
+          "condition": "https://schema.org/NewCondition",
+          "price_valid_until": "2026-12-14T02:59:59Z",
+          "shipping_cost": null,
+          "destination_eligibility": null,
+          "evidence_method": "public HTML Product JSON-LD; matching-SKU page state",
+          "limitations": [
+            "Store-reported availability; not checkout verification",
+            "Shipping and destination eligibility unknown"
+          ]
+        }
+      ],
+      "detail_failures": [],
+      "status": "validated"
+    },
+    {
+      "query": "silla",
+      "candidate_count": 148,
+      "offers": [
+        {
+          "store": "cetrogar",
+          "source_url": "https://www.cetrogar.com.ar/silla-de-oficina-mesh-lt-oc001-moddo-mu3612/p",
+          "retrieved_at": "2026-12-10T14:43:44.536187+00:00",
+          "title": "Silla de Oficina Mesh LT-OC001 Moddo",
+          "sku": "8109",
+          "reference_id": "MU3612",
+          "brand": "Moddo",
+          "seller": "Cetrogar",
+          "category": "Bebés y Niños",
+          "specifications": {
+            "Material": [
+              "Metal"
+            ],
+            "Material del relleno": [
+              "Espuma"
+            ],
+            "Tipo de producto": [
+              "Sillas de oficina"
+            ],
+            "Modelo": [
+              "LT-OC001"
+            ],
+            "Altura máxima de la silla": [
+              "93 cm"
+            ],
+            "Material del tapiz": [
+              "Mesh"
+            ],
+            "Materias de las patas": [
+              "Metal"
+            ],
+            "Altura": [
+              "93 cm / 83-93 cm"
+            ],
+            "Ancho": [
+              "52 cm"
+            ],
+            "Largo": [
+              "52 cm"
+            ],
+            "Peso": [
+              "5,50 kg"
+            ]
+          },
+          "price": "101199",
+          "currency": "ARS",
+          "availability": "https://schema.org/InStock",
+          "condition": "https://schema.org/NewCondition",
+          "price_valid_until": "2026-12-16T02:59:59Z",
+          "shipping_cost": null,
+          "destination_eligibility": null,
+          "evidence_method": "public HTML Product JSON-LD; matching-SKU page state",
+          "limitations": [
+            "Store-reported availability; not checkout verification",
+            "Shipping and destination eligibility unknown"
+          ]
+        }
+      ],
+      "detail_failures": [],
+      "status": "validated"
+    }
+  ],
+  "requests": [
+    {
+      "url": "https://www.cetrogar.com.ar/robots.txt",
+      "requested_at": "2026-12-10T14:43:29.571517+00:00",
+      "status": 200,
+      "bytes": 282,
+      "sha256": "57f9f37b2390465b4d7c9a7e1a282759db0afdfa6ca609fa205d73f8935c34bd",
+      "content_type": "text/plain; charset=UTF-8",
+      "retrieved_at": "2026-12-10T14:43:32.033158+00:00"
+    },
+    {
+      "url": "https://www.cetrogar.com.ar/sitemap.xml",
+      "requested_at": "2026-12-10T14:43:32.033158+00:00",
+      "status": 200,
+      "bytes": 1090,
+      "sha256": "c871a86a8ebbcd85db00fd9ede161f2679ace20c5eabc258e6a7f89f6103f4cd",
+      "content_type": "text/xml",
+      "retrieved_at": "2026-12-10T14:43:32.626708+00:00"
+    },
+    {
+      "url": "https://www.cetrogar.com.ar/sitemap/product-6.xml",
+      "requested_at": "2026-12-10T14:43:32.628708+00:00",
+      "status": 200,
+      "bytes": 37738,
+      "sha256": "cf33c8572436a7b8411e145425f5d3c5482fe76fce0af30457c6b8a57f017b4c",
+      "content_type": "text/xml",
+      "retrieved_at": "2026-12-10T14:43:33.500660+00:00"
+    },
+    {
+      "url": "https://www.cetrogar.com.ar/sitemap/product-5.xml",
+      "requested_at": "2026-12-10T14:43:33.513718+00:00",
+      "status": 200,
+      "bytes": 128935,
+      "sha256": "59d6d5c924c82ed8aca2892a57d8458ea4e3eac272c52c924b663b0d188134af",
+      "content_type": "text/xml",
+      "retrieved_at": "2026-12-10T14:43:34.595755+00:00"
+    },
+    {
+      "url": "https://www.cetrogar.com.ar/sitemap/product-4.xml",
+      "requested_at": "2026-12-10T14:43:34.612300+00:00",
+      "status": 200,
+      "bytes": 143043,
+      "sha256": "a0dff0fd214fa235fea4fd32077056952ae2f575258824958234904b930ba932",
+      "content_type": "text/xml",
+      "retrieved_at": "2026-12-10T14:43:35.698237+00:00"
+    },
+    {
+      "url": "https://www.cetrogar.com.ar/sitemap/product-3.xml",
+      "requested_at": "2026-12-10T14:43:35.713244+00:00",
+      "status": 200,
+      "bytes": 144718,
+      "sha256": "fcd019ec1b04543067cc7371ab5585792497a4646196f06400427775df584844",
+      "content_type": "text/xml",
+      "retrieved_at": "2026-12-10T14:43:37.008455+00:00"
+    },
+    {
+      "url": "https://www.cetrogar.com.ar/sitemap/product-2.xml",
+      "requested_at": "2026-12-10T14:43:37.045791+00:00",
+      "status": 200,
+      "bytes": 131064,
+      "sha256": "fcd0553cad623ad96d5a3b4a021fdf51d2b98ed92732a0ddf8f88828cdfb132a",
+      "content_type": "text/xml",
+      "retrieved_at": "2026-12-10T14:43:38.383096+00:00"
+    },
+    {
+      "url": "https://www.cetrogar.com.ar/sitemap/product-1.xml",
+      "requested_at": "2026-12-10T14:43:38.412642+00:00",
+      "status": 200,
+      "bytes": 134677,
+      "sha256": "2b6b652d9bded35a8b35314f88ffec679ed140a75d1d92ce0dfdaf25a3d9e7d3",
+      "content_type": "text/xml",
+      "retrieved_at": "2026-12-10T14:43:39.495381+00:00"
+    },
+    {
+      "url": "https://www.cetrogar.com.ar/sitemap/product-0.xml",
+      "requested_at": "2026-12-10T14:43:39.518591+00:00",
+      "status": 200,
+      "bytes": 131790,
+      "sha256": "4aff9069a50aef98930fd33690e62d9f3f0d43ef5e4ec10cb465ef31a6b8cafc",
+      "content_type": "text/xml",
+      "retrieved_at": "2026-12-10T14:43:40.502515+00:00"
+    },
+    {
+      "url": "https://www.cetrogar.com.ar/auricular-vincha-jbl-tune-780nc-negro-au3588/p",
+      "requested_at": "2026-12-10T14:43:40.741287+00:00",
+      "status": 200,
+      "bytes": 96883,
+      "sha256": "f76e3f8edefd0dce0f5bf91a3ab610659ab09e0198f08012b14726ebad1a2f71",
+      "content_type": "text/html; charset=utf-8",
+      "retrieved_at": "2026-12-10T14:43:41.800881+00:00"
+    },
+    {
+      "url": "https://www.cetrogar.com.ar/heladera-side-by-side-samsung-rf44a5102s9-431l-plateada-inverter-lb4211/p",
+      "requested_at": "2026-12-10T14:43:42.002692+00:00",
+      "status": 200,
+      "bytes": 109788,
+      "sha256": "0483d07f2092409ce3220944dbf9cfd3350e816e73435b033591a29c2af99a84",
+      "content_type": "text/html; charset=utf-8",
+      "retrieved_at": "2026-12-10T14:43:43.097484+00:00"
+    },
+    {
+      "url": "https://www.cetrogar.com.ar/silla-de-oficina-mesh-lt-oc001-moddo-mu3612/p",
+      "requested_at": "2026-12-10T14:43:43.354761+00:00",
+      "status": 200,
+      "bytes": 85955,
+      "sha256": "21ca67e759358be77977eefce88200082f4cbafbe55c663df443709b431fc0b5",
+      "content_type": "text/html; charset=utf-8",
+      "retrieved_at": "2026-12-10T14:43:44.536187+00:00"
+    }
+  ],
+  "limitations": [
+    "Keyword substring discovery, not native/semantic search",
+    "Bounded sitemap coverage; stale URLs may return 404",
+    "Technical feasibility only; automated-use terms unresolved"
+  ],
+  "sitemaps_read": 7,
+  "discovered_url_count": 6161,
+  "status": "validated",
+  "completed_at": "2026-12-10T14:43:44.548208+00:00"
+}
