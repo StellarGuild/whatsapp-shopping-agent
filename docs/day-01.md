@@ -9,7 +9,7 @@ Date: 2026-12-10.
 - Confirmed all categories are in scope; removed the single-category/two-store restriction.
 - Set Argentina as the working validation market inferred from the selected storefronts. Other countries need separate validation.
 - Documented MVP behavior, generic product/offer data, agent responsibilities, acceptance criteria, and currency rules.
-- Wrote 20 evaluation cases covering multiple categories, follow-ups, ambiguity, and failures.
+- Wrote 28 evaluation cases covering multiple categories, optional budgets, variants/condition, follow-ups, currency ambiguity, stale data, and failures.
 - Investigated all three sources and recorded evidence and limitations. Three Cetrogar details pages were inspected; Frávega details and Mercado Libre listing access remain unvalidated.
 - Reviewed official WhatsApp setup references and prepared an account-owner checklist.
 - Added README navigation and credential/runtime ignore rules.
@@ -31,11 +31,16 @@ Date: 2026-12-10.
 - [x] Scope and evaluation cases written.
 - [x] Region, currencies, all categories, and three stores recorded.
 - [x] Preliminary source investigation and limitations documented.
-- [ ] Reproducible data access validated for all three stores.
+- [x] Concrete access outcomes and next validation actions documented for all three stores; live integration remains unvalidated.
+- [ ] A reproducible local search/details proof of concept works for at least one store (next technical milestone).
 - [ ] Owner onboarding started and pending requirements recorded.
 
-Documentation and preliminary research are complete. Source validation and WhatsApp account setup remain incomplete; no application or store integration has been implemented.
+Documentation and preliminary research are complete. Live source validation and WhatsApp account setup remain incomplete; no application or store integration has been implemented. All three adapters are required for the eventual MVP; their simultaneous completion is not a prerequisite for starting local development.
 
 ## Next implementation task
 
-Create the Python/FastAPI foundation with configurable countries/currencies, a generic product/offer schema, and three store adapter interfaces. Keep category attributes extensible and credentials outside Git. Resolve source access before claiming live product-search support.
+Follow [today's execution plan](today-plan.md): timebox access checks for all three stores, build a minimal local project with generic product/offer models and three adapter interfaces, then prove live search/details on the first accessible source. Keep category attributes extensible and credentials outside Git. Build the FastAPI foundation around the proven retrieval flow. Do not claim live support for unvalidated sources.
+
+## Requirements review additions
+
+Added explicit behavior for optional budgets, variants and condition, source failures versus no results, stale data, proposed language defaults, bounded search execution, unbiased ranking, and reset versus deletion. Execution limits and language defaults are proposals; provider, spending, retention, and conversion decisions remain open. No fresh store-access checks or application tests were run as part of this documentation review.
