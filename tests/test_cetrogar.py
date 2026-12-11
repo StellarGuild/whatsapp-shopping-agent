@@ -10,6 +10,7 @@ from app.models import SearchRequest
 from app.stores import AdapterError, ProductCandidate
 from app.stores.cetrogar import BASE, CetrogarAdapter, allowed_url
 from app.stores.cetrogar_data import normalize_offer
+from app.stores.request_budget import request_budget
 
 PRODUCT_URL = BASE + "/auricular-jbl-fixture/p"
 INDEX = '<sitemapindex><sitemap><loc>' + BASE + '/sitemap/product-0.xml</loc></sitemap></sitemapindex>'
@@ -191,6 +192,17 @@ class CetrogarTests(unittest.IsolatedAsyncioTestCase):
         result = await adapter.search(SearchRequest(query="jbl", country="AR"))
         self.assertEqual(len(result.candidates), 2)
         self.assertEqual(len(calls), 3)
+
+    async def test_actual_http_requests_consume_the_outer_search_budget(self):
+        adapter, calls, _ = self.adapter()
+        with request_budget(1):
+            result = await adapter.search(SearchRequest(query="jbl", country="AR"))
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(result.source.state, "temporarily_unavailable")
+        self.assertIn("Overall search HTTP", result.source.message)
+        # A later standalone operation is not affected by the previous context.
+        result = await adapter.search(SearchRequest(query="jbl", country="AR"))
+        self.assertEqual(result.source.state, "available")
 
     async def test_sitemap_shard_limit_and_untrusted_locations(self):
         index = '<sitemapindex>' + ''.join('<sitemap><loc>' + url + '</loc></sitemap>' for url in (

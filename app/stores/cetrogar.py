@@ -16,6 +16,7 @@ from app.core.config import Settings
 from app.models import SourceState, SourceStatus, Store
 from app.stores.base import AdapterError, DiscoveryResult, ProductCandidate, StoreAdapter
 from app.stores.cetrogar_data import matches, normalize_offer
+from app.stores.request_budget import consume_request
 
 BASE = "https://www.cetrogar.com.ar"
 USER_AGENT = "ShoppingAssistant/0.1"
@@ -81,6 +82,8 @@ class CetrogarAdapter(StoreAdapter):
                 raise self.failure("robots.txt does not allow this request.", SourceState.ACCESS_BLOCKED)
             if budget.remaining <= 0:
                 raise self.failure("Store operation request limit reached.")
+            if not consume_request():
+                raise self.failure("Overall search HTTP request limit reached.")
             budget.remaining -= 1
             async with client.stream("GET", url) as response:
                 if response.status_code in (301, 302, 303, 307, 308):

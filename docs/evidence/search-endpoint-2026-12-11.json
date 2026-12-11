@@ -1,0 +1,168 @@
+{
+  "request": {
+    "query": "auricular jbl",
+    "country": "AR",
+    "currency": "ARS",
+    "max_price": "300000",
+    "limit": 3
+  },
+  "http_status": 200,
+  "response": {
+    "request_id": "b4947d40-baf9-4b40-bf3e-b79045ee8362",
+    "generated_at": "2026-12-11T17:16:44.562669Z",
+    "offers": [
+      {
+        "id": "cetrogar:14101:1",
+        "store": "cetrogar",
+        "product": {
+          "id": "cetrogar:14101",
+          "title": "Auricular Vincha JBL Tune 730BT Blanco",
+          "brand": "JBL",
+          "model": "JBL Tune730BT Wireless Over-ear headphones",
+          "category": "Tecnología",
+          "sku": "14101",
+          "variant": {
+            "Color": "Blanco"
+          },
+          "specifications": {
+            "Material": [
+              "Plástico"
+            ],
+            "Bluetooth": [
+              "Sí"
+            ],
+            "Cancelación de ruido": [
+              "No"
+            ],
+            "Tipo de producto": [
+              "Auriculares"
+            ],
+            "Modelo": [
+              "JBL Tune730BT Wireless Over-ear headphones"
+            ],
+            "Color": [
+              "Blanco"
+            ],
+            "Dimensiones": [
+              "20.5 x 5.6 x 22.3 cm"
+            ]
+          },
+          "image_url": null
+        },
+        "evidence": {
+          "source_url": "https://www.cetrogar.com.ar/auricular-vincha-jbl-tune-730bt-blanco-au3595/p",
+          "retrieved_at": "2026-12-11T17:16:43.012573Z",
+          "method": "product_html",
+          "from_cache": false
+        },
+        "seller": "Cetrogar",
+        "price": {
+          "amount": "163899",
+          "currency": "ARS"
+        },
+        "availability": "in_stock",
+        "condition": "new",
+        "shipping_cost": null,
+        "destination_eligible": null,
+        "price_valid_until": "2026-12-17T02:59:59Z",
+        "limitations": [
+          "Availability is store-reported, not checkout verification.",
+          "Shipping cost and destination eligibility are unknown."
+        ]
+      },
+      {
+        "id": "cetrogar:14105:1",
+        "store": "cetrogar",
+        "product": {
+          "id": "cetrogar:14105",
+          "title": "Auricular Vincha JBL Tune 780NC Negro",
+          "brand": "JBL",
+          "model": "JBL Tune780NC - Wireless Over Ear Headphones",
+          "category": "Tecnología",
+          "sku": "14105",
+          "variant": {
+            "Color": "Negro"
+          },
+          "specifications": {
+            "Material": [
+              "Plástico"
+            ],
+            "Bluetooth": [
+              "Sí"
+            ],
+            "Cancelación de ruido": [
+              "Sí"
+            ],
+            "Tipo de producto": [
+              "Auriculares"
+            ],
+            "Modelo": [
+              "JBL Tune780NC - Wireless Over Ear Headphones"
+            ],
+            "Color": [
+              "Negro"
+            ],
+            "Dimensiones": [
+              "20.5 x 5.6 x 22.3 cm"
+            ]
+          },
+          "image_url": null
+        },
+        "evidence": {
+          "source_url": "https://www.cetrogar.com.ar/auricular-vincha-jbl-tune-780nc-negro-au3588/p",
+          "retrieved_at": "2026-12-11T17:16:37.635767Z",
+          "method": "product_html",
+          "from_cache": false
+        },
+        "seller": "Cetrogar",
+        "price": {
+          "amount": "206999",
+          "currency": "ARS"
+        },
+        "availability": "in_stock",
+        "condition": "new",
+        "shipping_cost": null,
+        "destination_eligible": null,
+        "price_valid_until": "2027-01-01T02:59:59Z",
+        "limitations": [
+          "Availability is store-reported, not checkout verification.",
+          "Shipping cost and destination eligibility are unknown."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "store": "mercadolibre",
+        "state": "not_configured",
+        "checked_at": null,
+        "message": "Live store adapter is not configured; no network check was performed."
+      },
+      {
+        "store": "fravega",
+        "state": "not_configured",
+        "checked_at": null,
+        "message": "Live store adapter is not configured; no network check was performed."
+      },
+      {
+        "store": "cetrogar",
+        "state": "available",
+        "checked_at": "2026-12-11T17:16:36.565499Z",
+        "message": "Sitemap discovery completed."
+      }
+    ],
+    "warnings": [
+      "Keyword search over limited source coverage; not a market-wide best-price guarantee.",
+      "Attribute constraints use exact normalized text; numeric ranges and synonyms are not interpreted.",
+      "Keyword matching over bounded sitemap coverage; results are not exhaustive.",
+      "Candidates are not budget/feature-filtered or verified offers.",
+      "Sitemap URLs may be stale; product details require fresh retrieval.",
+      "Products without store-reported in-stock availability were excluded.",
+      "Offers above the item-price budget were excluded.",
+      "Search request limits reached; additional candidates were not checked.",
+      "Some stores are unavailable or not configured; results cover only completed sources.",
+      "Delivery eligibility is unverified; destination availability is not guaranteed.",
+      "Budget applies to item prices only; additional shipping, taxes, and fees may apply."
+    ]
+  },
+  "verification": "real loopback Uvicorn HTTP endpoint; live store retrieval"
+}

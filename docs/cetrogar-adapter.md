@@ -29,7 +29,7 @@ To inspect configuration without network access:
 .\.venv\Scripts\python.exe -c "from app.stores import build_store_registry; print([s.model_dump(mode='json') for s in build_store_registry().statuses()])"
 ```
 
-`available` in this local registry snapshot means configured, not verified live availability. Discovery returns a separate attempt-specific status. `/health` remains process liveness only; `POST /search` is step 5.
+`available` in this local registry snapshot means configured, not verified live availability. Discovery returns a separate attempt-specific status. `/health` remains process liveness only; [POST /search](search-api.md) now uses the adapter in step 5.
 
 ## Configurable bounds
 
@@ -48,7 +48,7 @@ Environment variables use the `SHOPPING_` prefix; defaults are in `.env.example`
 
 Catalog storage is capped at 10,000 unique allowed product URLs. Only HTTPS on the exact Cetrogar hostname and narrowly allowed public paths is fetched. Up to two redirects are followed after policy validation; credentials, other hosts, query strings, percent-encoded paths, and private routes are excluded. XML DTD/entity declarations are rejected. There are no automatic retries or browser/authentication bypasses.
 
-These are per-operation limits, not a combined discovery-plus-details search deadline. The upcoming orchestration/API layer must impose an overall request budget/deadline. Cache is process-local, not shared across workers or persisted across restarts. Shard numbering determines discovery order, not relevance or a freshness guarantee.
+These are per-operation limits. POST /search adds a combined discovery-plus-details deadline and task-local shared HTTP budget, described in search-api.md. Standalone adapter calls retain only the per-operation limits. Cache is process-local, not shared across workers or persisted across restarts. Shard numbering determines discovery order, not relevance or a freshness guarantee.
 
 ## Failure behavior
 

@@ -38,7 +38,7 @@ print(result.model_dump_json(indent=2))
 # source.state is not_configured, checked_at is null, candidates is empty.
 ```
 
-FastAPI stores the registry at `application.state.store_registry`. Tests or later startup configuration can inject one through `create_app(settings=..., store_registry=...)`. No status endpoint or search endpoint has been added; `/health` continues to mean process liveness only.
+FastAPI stores the registry at `application.state.store_registry`. Tests or startup configuration can inject one through `create_app(settings=..., store_registry=...)`. POST /search now uses it and reports request-specific statuses. No separate status endpoint is added; `/health` continues to mean process liveness only.
 
 ## Responsibilities of the next live adapter
 
@@ -48,7 +48,7 @@ FastAPI stores the registry at `application.state.store_registry`. Tests or late
 - Normalize Product/Offer/Evidence without inventing unknown facts or losing variants or decimal precision.
 - Keep fixture results explicitly identified. No fake adapter is registered in the production application.
 
-The registry only configures dependencies. Search orchestration, cross-store aggregation, budget/feature filtering, and ranking belong to later implementation steps. The concrete Cetrogar adapter is now implemented in step 4.
+The registry only configures dependencies. The [search service](search-api.md) implements bounded orchestration, aggregation, and conservative filtering/ranking in step 5. The concrete Cetrogar adapter was implemented in step 4.
 
 ## Verification
 
