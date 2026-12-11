@@ -31,10 +31,16 @@ def feature_matches(offer, key, expected):
         "categoria": offer.product.category, "seller": offer.seller, "vendedor": offer.seller,
     }
     key = normalized(key)
-    values = [fields[key]] if key in fields else []
+    # A generic spec must not contradict a known identity field or exact variant.
+    if key in fields:
+        value = fields[key]
+        return value is not None and normalized(value) == normalized(expected)
+    values = []
     for label, value in offer.product.variant.items():
         if normalized(label) == key:
             values.append(value)
+    if values:
+        return any(normalized(value) == normalized(expected) for value in values)
     for label, entries in offer.product.specifications.items():
         if normalized(label) == key:
             values.extend(entries)
@@ -102,7 +108,14 @@ class SearchService:
                     )
                     result = DiscoveryResult(source=status)
                 else:
-                    result = await adapter.search(request.model_copy(deep=True))
+                    # Reserve at least half the request window for details from
+                    # completed sources rather than waiting on a stalled store.
+                    discovery_timeout = min(
+                        self.settings.search_discovery_timeout_seconds,
+                        self.settings.search_timeout_seconds / 2,
+                    )
+                    async with asyncio.timeout(discovery_timeout):
+                        result = await adapter.search(request.model_copy(deep=True))
                 result = DiscoveryResult.model_validate(result.model_dump())
                 if result.source.store != store:
                     raise ValueError("Mismatched discovery source")
@@ -110,6 +123,8 @@ class SearchService:
             except AdapterError as exc:
                 status = exc.source if exc.source.store == store else failure(store, "Adapter returned a mismatched failure.")
                 outcomes[store] = DiscoveryResult(source=status)
+            except TimeoutError:
+                outcomes[store] = DiscoveryResult(source=failure(store, "Store discovery exceeded its time limit."))
             except Exception:
                 # Do not expose raw upstream exceptions, URLs with tokens, or request data.
                 outcomes[store] = DiscoveryResult(source=failure(store, "Store discovery failed."))

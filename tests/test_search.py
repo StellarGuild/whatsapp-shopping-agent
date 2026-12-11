@@ -161,11 +161,32 @@ class SearchTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((a.detail_calls, b.detail_calls), (1, 1))
         self.assertEqual(len(result.offers), 2)
 
-    async def test_overall_deadline_cancels_discovery_and_preserves_completed_statuses(self):
-        result = await self.run_search(TestAdapter(delay=0.1), search_timeout_seconds=0.01)
+    async def test_discovery_timeout_preserves_completed_statuses(self):
+        result = await self.run_search(TestAdapter(delay=1), search_timeout_seconds=0.2)
         self.assertEqual(result.offers, [])
-        self.assertTrue(any("deadline" in warning for warning in result.warnings))
+        self.assertIn("time limit", next(s for s in result.sources if s.store == Store.CETROGAR).message)
         self.assertEqual(next(s for s in result.sources if s.store == Store.FRAVEGA).state, "not_configured")
+
+    async def test_slow_discovery_does_not_prevent_healthy_source_offers(self):
+        slow = TestAdapter(store=Store.FRAVEGA, delay=1)
+        healthy = TestAdapter([offer()])
+        result = await SearchService(StoreRegistry([slow, healthy]), settings(search_timeout_seconds=0.2)).search(
+            SearchRequest(query="auricular jbl", country="AR"))
+        self.assertEqual(len(result.offers), 1)
+        self.assertEqual(next(s for s in result.sources if s.store == Store.FRAVEGA).state, "temporarily_unavailable")
+        self.assertEqual(healthy.detail_calls, 1)
+
+    async def test_conflicting_specs_do_not_override_brand_or_exact_variant(self):
+        product = Product(id="conflict", title="Auricular JBL", brand="JBL",
+                          variant={"Color": "Negro"},
+                          specifications={"brand": ["Sony"], "Color": ["Blanco"]})
+        selected = offer(product=product)
+        result = await self.run_search(TestAdapter([selected]), {"must_haves": {"brand": "Sony"}})
+        self.assertEqual(result.offers, [])
+        result = await self.run_search(TestAdapter([selected]), {"must_haves": {"Color": "Blanco"}})
+        self.assertEqual(result.offers, [])
+        result = await self.run_search(TestAdapter([selected]), {"must_haves": {"brand": "JBL", "Color": "Negro"}})
+        self.assertEqual(len(result.offers), 1)
 
     async def test_overall_deadline_covers_detail_fetching(self):
         result = await self.run_search(TestAdapter([offer()], detail_delay=0.1), search_timeout_seconds=0.01)
@@ -195,6 +216,18 @@ class SearchTests(unittest.IsolatedAsyncioTestCase):
 
 
 class SearchEndpointTests(unittest.IsolatedAsyncioTestCase):
+    async def test_disabled_stores_unsupported_country_and_invalid_http_are_explicit(self):
+        application = create_app(settings(cetrogar_enabled=False))
+        async with AsyncClient(transport=ASGITransport(app=application), base_url="http://testserver") as client:
+            for country in ("AR", "UY"):
+                response = await client.post("/search", json={"query": "mesa", "country": country})
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json()["offers"], [])
+                self.assertTrue(all(source["state"] == "not_configured" for source in response.json()["sources"]))
+            self.assertEqual((await client.get("/search")).status_code, 405)
+            malformed = await client.post("/search", content="{broken", headers={"Content-Type": "application/json"})
+            self.assertEqual(malformed.status_code, 422)
+
     async def test_post_search_and_openapi_response_contract(self):
         application = create_app(settings(), StoreRegistry([TestAdapter([offer()])]))
         async with AsyncClient(transport=ASGITransport(app=application), base_url="http://testserver") as client:
