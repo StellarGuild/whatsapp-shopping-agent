@@ -2,7 +2,34 @@
 
 An AI-assisted product discovery service for shoppers in Latin America. Users describe what they need through a direct WhatsApp conversation and receive recommendations backed by store data.
 
-Status: requirements documented and a reproducible Cetrogar discovery/details probe validated. No production application, WhatsApp integration, or LLM agent is implemented.
+Status: local FastAPI foundation and configuration implemented; Cetrogar discovery/details probe validated separately. Search API, WhatsApp integration, and LLM agent remain pending.
+
+## Run the backend locally
+
+From the repository root in PowerShell, with Python 3.12 or newer:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Copy the example only when creating your initial `.env`; keep existing configuration if one already exists. Virtual environment activation is not required with these commands.
+
+- Health: http://127.0.0.1:8000/health returns `{"status":"ok"}`.
+- Interactive API documentation: http://127.0.0.1:8000/docs.
+- Stop the development server with Ctrl+C.
+
+Configuration reads `SHOPPING_APP_NAME`, `SHOPPING_ENVIRONMENT` (`development`, `test`, or `production`), and `SHOPPING_LOG_LEVEL`. Actual environment variables override the optional `.env` file, which is read from the working directory. Run from the repository root. No external credentials or services are required at this step. Health checks process liveness only, not store availability.
+
+Run offline checks:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+The supported framework patterns follow the [FastAPI first-steps guide](https://fastapi.tiangolo.com/tutorial/first-steps/) and [Pydantic settings documentation](https://docs.pydantic.dev/latest/concepts/pydantic_settings/).
 
 ## Product decisions
 
@@ -22,6 +49,7 @@ Status: requirements documented and a reproducible Cetrogar discovery/details pr
 - [WhatsApp onboarding checklist](docs/whatsapp-onboarding.md)
 - [Day-one status and remaining decisions](docs/day-01.md)
 - [Today's execution plan](docs/today-plan.md)
+- [Day-two progress and verification](docs/day-02.md)
 
 ## First release milestone
 
