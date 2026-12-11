@@ -4,6 +4,8 @@ from collections.abc import Iterable
 
 from app.models import Offer, SearchRequest, SourceState, SourceStatus, Store
 from app.stores.base import AdapterError, DiscoveryResult, ProductCandidate, StoreAdapter
+from app.core.config import Settings
+from app.stores.cetrogar import CetrogarAdapter
 
 
 class UnconfiguredAdapter(StoreAdapter):
@@ -62,7 +64,6 @@ class StoreRegistry:
         return statuses
 
 
-def build_store_registry() -> StoreRegistry:
-    # Historical 403 observations are not current runtime checks. Until live
-    # adapters are implemented/configured, all stores report not_configured.
-    return StoreRegistry()
+def build_store_registry(settings: Settings | None = None) -> StoreRegistry:
+    # Configuration performs no network check. Other stores remain placeholders.
+    return StoreRegistry([CetrogarAdapter(settings)])

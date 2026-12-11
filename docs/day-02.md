@@ -7,7 +7,7 @@ Date: 2026-12-11.
 | 1 | Python/FastAPI application, dependency configuration, environment settings, health endpoint | Implemented; see README for setup and run instructions |
 | 2 | Shared product, offer, search, evidence, and source-status models | Implemented; see data-models.md |
 | 3 | Store adapter interface, source states, and registry | Implemented; see store-adapters.md |
-| 4 | Cetrogar adapter integration, caching, and bounded execution | Pending |
+| 4 | Cetrogar adapter integration, caching, and bounded execution | Implemented and live-checked; see cetrogar-adapter.md |
 | 5 | POST /search endpoint | Pending |
 | 6 | Full backend verification and documentation | Pending; focused step-one checks are included now |
 
@@ -38,4 +38,13 @@ The access probes remain standalone tools. Step one performs no store, WhatsApp,
 - Eight new adapter/registry tests passed; the complete offline suite now has 26 passing tests.
 - Live Cetrogar behavior, retrieval deadlines/caching, and search orchestration remain pending.
 
-Steps one through three are complete. Next: integrate the concrete Cetrogar adapter, caching, and bounded execution (step four).
+## Step-four verification
+
+- Registered a concrete Cetrogar adapter using public sitemap keyword discovery and fresh product HTML details.
+- Added in-memory catalog/robots caching, concurrent-refresh protection, explicit country/disable behavior, safe URL/redirect policy, and request/deadline/response-size limits.
+- Mapped detail evidence into the shared models; unknown shipping/destination data remains null and prices preserve original currency/precision.
+- The live three-query check returned one priced offer each for headphones, refrigerators, and chairs. The second and third queries reused discovery cache; details stayed fresh. Evidence is saved in evidence/cetrogar-adapter-2026-12-11.json.
+- Adapter and regression checks run offline; Frávega/Mercado Libre access and the API search endpoint remain pending. See cetrogar-adapter.md for configurable limits and reproduction.
+- All 44 offline tests passed, including adapter bounds/cache/error checks; dependency consistency and saved-evidence sanitization checks passed.
+
+Steps one through four are complete. Next: implement POST /search and request-level orchestration/filtering (step five).

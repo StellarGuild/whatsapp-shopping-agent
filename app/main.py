@@ -20,7 +20,7 @@ def create_app(
     application = FastAPI(title=settings.app_name, version="0.1.0")
     application.state.settings = settings
     application.state.store_registry = (
-        store_registry if store_registry is not None else build_store_registry()
+        store_registry if store_registry is not None else build_store_registry(settings)
     )
 
     @application.get("/health", tags=["health"])

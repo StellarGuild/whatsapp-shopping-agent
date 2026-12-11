@@ -1,6 +1,6 @@
 # Store access investigation
 
-Updated: 2026-12-10 after direct backend validation. See [live validation and reproduction steps](store-access-validation.md) for the current result: Cetrogar sitemap keyword discovery plus details succeeded twice across three product types; Frávega direct access and Mercado Libre unauthenticated search returned HTTP 403. A probe is implemented; no production adapter is complete.
+Updated: 2026-12-11. A [concrete Cetrogar development adapter](cetrogar-adapter.md) now implements cached sitemap keyword discovery and fresh details, with a successful three-category live check. The [earlier direct validation](store-access-validation.md) recorded Frávega direct access and Mercado Libre unauthenticated search returning HTTP 403; those blockers remain unresolved. Production usage conditions and exhaustive coverage are not established.
 
 ## Earlier preliminary research
 

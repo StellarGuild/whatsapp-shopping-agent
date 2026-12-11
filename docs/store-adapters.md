@@ -1,6 +1,6 @@
 # Store adapter interface
 
-Implemented: 2026-12-11, Day 2 step 3. No live store adapter is enabled yet.
+Implemented: 2026-12-11, Day 2 step 3. Updated in step 4: a concrete Cetrogar adapter is configured by default; see [Cetrogar behavior and limits](cetrogar-adapter.md).
 
 ## Shared contract
 
@@ -24,14 +24,14 @@ AdapterError preserves a copied source failure status. Its message must be writt
 
 `StoreRegistry` accepts an iterable of adapters and fills missing stores with UnconfiguredAdapter. It rejects duplicate registrations and mismatched store/status identities. `get(store)` resolves an adapter; `statuses()` returns independent validated local status snapshots in Store enum order.
 
-`build_store_registry()` currently builds three unconfigured placeholders. Earlier HTTP 403 observations are historical evidence, not current runtime checks. Cetrogar's standalone probe is not yet a configured adapter.
+`build_store_registry(settings)` configures Cetrogar unless disabled in settings and supplies unconfigured placeholders for the other stores. Earlier HTTP 403 observations are historical evidence, not current runtime checks. Configuration itself performs no I/O. Use `StoreRegistry()` directly to obtain three unconfigured placeholders.
 
 ```python
 import asyncio
 from app.models import SearchRequest
-from app.stores import build_store_registry
+from app.stores import StoreRegistry
 
-registry = build_store_registry()
+registry = StoreRegistry()
 request = SearchRequest(query="mesa", country="AR")
 result = asyncio.run(registry.get("cetrogar").search(request))
 print(result.model_dump_json(indent=2))
@@ -48,7 +48,7 @@ FastAPI stores the registry at `application.state.store_registry`. Tests or late
 - Normalize Product/Offer/Evidence without inventing unknown facts or losing variants or decimal precision.
 - Keep fixture results explicitly identified. No fake adapter is registered in the production application.
 
-The registry only configures dependencies. Search orchestration, cross-store aggregation, budget/feature filtering, and ranking belong to later implementation steps. The first concrete Cetrogar adapter is step 4.
+The registry only configures dependencies. Search orchestration, cross-store aggregation, budget/feature filtering, and ranking belong to later implementation steps. The concrete Cetrogar adapter is now implemented in step 4.
 
 ## Verification
 

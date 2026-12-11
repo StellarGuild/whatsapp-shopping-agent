@@ -2,7 +2,7 @@
 
 An AI-assisted product discovery service for shoppers in Latin America. Users describe what they need through a direct WhatsApp conversation and receive recommendations backed by store data.
 
-Status: local FastAPI foundation, shared shopping models, and store adapter interface/registry implemented; Cetrogar discovery/details probe validated separately. Concrete live adapters, search API, WhatsApp integration, and LLM agent remain pending.
+Status: FastAPI foundation, shared models, store registry, and a live-checked Cetrogar adapter with bounded caching/retrieval are implemented. Search API, other live store adapters, WhatsApp integration, and LLM agent remain pending.
 
 ## Run the backend locally
 
@@ -52,6 +52,7 @@ The supported framework patterns follow the [FastAPI first-steps guide](https://
 - [Day-two progress and verification](docs/day-02.md)
 - [Shared data models and validation rules](docs/data-models.md)
 - [Store adapter contract and registry](docs/store-adapters.md)
+- [Cetrogar adapter, configuration, and live check](docs/cetrogar-adapter.md)
 
 ## First release milestone
 
