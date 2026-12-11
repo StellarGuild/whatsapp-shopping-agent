@@ -5,9 +5,13 @@ import logging
 from fastapi import FastAPI
 
 from app.core.config import Settings
+from app.stores import StoreRegistry, build_store_registry
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    store_registry: StoreRegistry | None = None,
+) -> FastAPI:
     settings = settings if settings is not None else Settings()
     logging.basicConfig(
         level=settings.log_level,
@@ -15,6 +19,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     application = FastAPI(title=settings.app_name, version="0.1.0")
     application.state.settings = settings
+    application.state.store_registry = (
+        store_registry if store_registry is not None else build_store_registry()
+    )
 
     @application.get("/health", tags=["health"])
     async def health() -> dict[str, str]:

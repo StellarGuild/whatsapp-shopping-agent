@@ -6,7 +6,7 @@ Date: 2026-12-11.
 | --- | --- | --- |
 | 1 | Python/FastAPI application, dependency configuration, environment settings, health endpoint | Implemented; see README for setup and run instructions |
 | 2 | Shared product, offer, search, evidence, and source-status models | Implemented; see data-models.md |
-| 3 | Store adapter interface and source states | Pending |
+| 3 | Store adapter interface, source states, and registry | Implemented; see store-adapters.md |
 | 4 | Cetrogar adapter integration, caching, and bounded execution | Pending |
 | 5 | POST /search endpoint | Pending |
 | 6 | Full backend verification and documentation | Pending; focused step-one checks are included now |
@@ -30,4 +30,12 @@ The access probes remain standalone tools. Step one performs no store, WhatsApp,
 - Ten new model tests passed; the complete offline suite now has 18 passing tests.
 - These models are not yet connected to an adapter or API route. `/health` remains the only business-independent endpoint.
 
-Steps one and two are complete. Next: store adapter interface and source states (step three), using the shared state model already defined.
+## Step-three verification
+
+- Added the async StoreAdapter contract, discovered-candidate/result types, and safe AdapterError status handling.
+- Added a registry covering all three stores, with explicit unconfigured placeholders and injectable FastAPI application state.
+- No placeholder claims live availability or turns missing access into a successful zero-match search. No live store calls occur at app startup.
+- Eight new adapter/registry tests passed; the complete offline suite now has 26 passing tests.
+- Live Cetrogar behavior, retrieval deadlines/caching, and search orchestration remain pending.
+
+Steps one through three are complete. Next: integrate the concrete Cetrogar adapter, caching, and bounded execution (step four).
