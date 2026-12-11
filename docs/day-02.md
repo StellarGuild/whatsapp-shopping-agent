@@ -5,7 +5,7 @@ Date: 2026-12-11.
 | Step | Scope | Status |
 | --- | --- | --- |
 | 1 | Python/FastAPI application, dependency configuration, environment settings, health endpoint | Implemented; see README for setup and run instructions |
-| 2 | Shared product, offer, and search models | Pending |
+| 2 | Shared product, offer, search, evidence, and source-status models | Implemented; see data-models.md |
 | 3 | Store adapter interface and source states | Pending |
 | 4 | Cetrogar adapter integration, caching, and bounded execution | Pending |
 | 5 | POST /search endpoint | Pending |
@@ -21,4 +21,13 @@ The access probes remain standalone tools. Step one performs no store, WhatsApp,
 - A real temporary Uvicorn process served HTTP 200 for `/health` with `{"status":"ok"}` and HTTP 200 for `/docs`; the process was stopped afterward.
 - `.env`, `.venv`, bytecode, and package build metadata are ignored by Git. `.env.example` contains no credentials.
 
-Step one is complete. Next: shared product, offer, and search models (step two).
+## Step-two verification
+
+- Added store-independent contracts for request/response, product variants, seller offers, money, evidence, and source states.
+- Decimal strings preserve money precision in JSON; unsupported currencies and ambiguous budget amounts are rejected.
+- Unknown product/offer facts remain absent or null; no stock, shipping, condition, or currency conversion is invented.
+- All three store statuses must appear in responses; unavailable sources remain distinct from zero-match searches.
+- Ten new model tests passed; the complete offline suite now has 18 passing tests.
+- These models are not yet connected to an adapter or API route. `/health` remains the only business-independent endpoint.
+
+Steps one and two are complete. Next: store adapter interface and source states (step three), using the shared state model already defined.
