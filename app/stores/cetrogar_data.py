@@ -134,7 +134,8 @@ def normalize_offer(html, url, observed_at):
     conditions = {"NewCondition": ProductCondition.NEW, "UsedCondition": ProductCondition.USED,
                   "RefurbishedCondition": ProductCondition.REFURBISHED}
     def schema_name(value):
-        return value.rsplit("/", 1)[-1] if isinstance(value, str) else None
+        match = re.fullmatch(r"https?://schema\.org/([A-Za-z]+)", value) if isinstance(value, str) else None
+        return match.group(1) if match else None
     return Offer(
         id=f"cetrogar:{sku}:{seller.get('id', 'unknown')}", store=Store.CETROGAR,
         product=Product(id=f"cetrogar:{sku}", sku=sku,

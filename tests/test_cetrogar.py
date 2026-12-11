@@ -251,6 +251,13 @@ class CetrogarTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(ValueError):
             normalize_offer(html() + second, PRODUCT_URL, datetime.now(timezone.utc))
 
+    def test_unknown_availability_and_condition_identifiers_remain_unknown(self):
+        data = html().replace("https://schema.org/InStock", "https://unrelated.example/InStock")
+        data = data.replace("https://schema.org/NewCondition", "https://unrelated.example/NewCondition")
+        result = normalize_offer(data, PRODUCT_URL, datetime.now(timezone.utc))
+        self.assertIsNone(result.availability)
+        self.assertIsNone(result.condition)
+
 
 if __name__ == "__main__":
     unittest.main()

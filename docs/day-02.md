@@ -9,7 +9,7 @@ Date: 2026-12-11.
 | 3 | Store adapter interface, source states, and registry | Implemented; see store-adapters.md |
 | 4 | Cetrogar adapter integration, caching, and bounded execution | Implemented and live-checked; see cetrogar-adapter.md |
 | 5 | POST /search endpoint and bounded orchestration/filtering | Implemented and live-checked; see search-api.md |
-| 6 | Full backend verification and documentation | Pending; focused step-one checks are included now |
+| 6 | Full backend verification and documentation | Complete; see backend-verification.md |
 
 The access probes remain standalone tools. Step one performs no store, WhatsApp, LLM, database, or queue operations. The health endpoint establishes process liveness, not integration readiness.
 
@@ -28,7 +28,7 @@ The access probes remain standalone tools. Step one performs no store, WhatsApp,
 - Unknown product/offer facts remain absent or null; no stock, shipping, condition, or currency conversion is invented.
 - All three store statuses must appear in responses; unavailable sources remain distinct from zero-match searches.
 - Ten new model tests passed; the complete offline suite now has 18 passing tests.
-- These models are not yet connected to an adapter or API route. `/health` remains the only business-independent endpoint.
+- At the end of step two, these models were not yet connected to an adapter/API route; steps four and five subsequently connected them.
 
 ## Step-three verification
 
@@ -36,7 +36,7 @@ The access probes remain standalone tools. Step one performs no store, WhatsApp,
 - Added a registry covering all three stores, with explicit unconfigured placeholders and injectable FastAPI application state.
 - No placeholder claims live availability or turns missing access into a successful zero-match search. No live store calls occur at app startup.
 - Eight new adapter/registry tests passed; the complete offline suite now has 26 passing tests.
-- Live Cetrogar behavior, retrieval deadlines/caching, and search orchestration remain pending.
+- At the end of step three, live Cetrogar behavior, retrieval deadlines/caching, and orchestration were still pending; subsequent steps implemented them.
 
 ## Step-four verification
 
@@ -56,4 +56,14 @@ The access probes remain standalone tools. Step one performs no store, WhatsApp,
 - All 63 offline tests passed. A real local Uvicorn POST returned two fresh Cetrogar offers within 300,000 ARS and explicit unconfigured statuses for the other stores; evidence is saved in evidence/search-endpoint-2026-12-11.json.
 - The temporary test server was stopped. This is still keyword search, without LLM/WhatsApp or conversation persistence.
 
-Steps one through five are complete. Next: full backend verification and documentation review (step six).
+## Step-six verification
+
+- Reviewed the implementation against the six Day 2 tasks and corrected setup/status documentation.
+- Fixed discovery time allocation so a stalled source cannot use the entire request window before healthy sources' details are checked.
+- Fixed mandatory identity/variant precedence so contradictory generic specs cannot override known brand or exact variant values.
+- Tightened structured availability/condition parsing to recognized schema.org identifiers; unknown identifiers remain null.
+- All 67 tests passed in both the working environment and a fresh isolated environment. Clean non-editable installation with requirements.lock and pip dependency checks passed; the installed wheel imported without the source tree on Python's import path.
+- A real installed-package Uvicorn process passed health/docs/OpenAPI checks, invalid-input HTTP 422, unsupported-destination handling, and a live ARS-budget search returning two offers. The temporary server was stopped.
+- Environment examples, local documentation links, response-evidence schemas, token exclusion, and Git whitespace checks passed. See backend-verification.md for commands and remaining limitations.
+
+All six Day 2 steps are complete for the local keyword-search backend. This does not complete the full shopping-chatbot MVP. LLM conversation, WhatsApp onboarding/eligibility, other live stores, persistence, and deployment remain future work.
