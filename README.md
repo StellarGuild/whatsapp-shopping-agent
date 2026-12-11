@@ -2,7 +2,7 @@
 
 An AI-assisted product discovery service for shoppers in Latin America. Users describe what they need through a direct WhatsApp conversation and receive recommendations backed by store data.
 
-Status: local FastAPI foundation, shared shopping models, and store adapter interface/registry implemented; Cetrogar discovery/details probe validated separately. Concrete live adapters, search API, WhatsApp integration, and LLM agent remain pending.
+Status: FastAPI search API, shared models, store registry, and a live-checked Cetrogar adapter with bounded caching/retrieval are implemented. Other live store adapters, WhatsApp integration, and LLM agent remain pending.
 
 ## Run the backend locally
 
@@ -19,6 +19,7 @@ Copy the example only when creating your initial `.env`; keep existing configura
 
 - Health: http://127.0.0.1:8000/health returns `{"status":"ok"}`.
 - Interactive API documentation: http://127.0.0.1:8000/docs.
+- Product search: `POST http://127.0.0.1:8000/search`; see the request example and limits in [search-api.md](docs/search-api.md).
 - Stop the development server with Ctrl+C.
 
 Configuration reads `SHOPPING_APP_NAME`, `SHOPPING_ENVIRONMENT` (`development`, `test`, or `production`), and `SHOPPING_LOG_LEVEL`. Actual environment variables override the optional `.env` file, which is read from the working directory. Run from the repository root. No external credentials or services are required at this step. Health checks process liveness only, not store availability.
@@ -52,6 +53,8 @@ The supported framework patterns follow the [FastAPI first-steps guide](https://
 - [Day-two progress and verification](docs/day-02.md)
 - [Shared data models and validation rules](docs/data-models.md)
 - [Store adapter contract and registry](docs/store-adapters.md)
+- [Cetrogar adapter, configuration, and live check](docs/cetrogar-adapter.md)
+- [Search endpoint, matching rules, and request-wide limits](docs/search-api.md)
 
 ## First release milestone
 

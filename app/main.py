@@ -6,6 +6,7 @@ from fastapi import FastAPI
 
 from app.core.config import Settings
 from app.stores import StoreRegistry, build_store_registry
+from app.api.search import router as search_router
 
 
 def create_app(
@@ -20,8 +21,9 @@ def create_app(
     application = FastAPI(title=settings.app_name, version="0.1.0")
     application.state.settings = settings
     application.state.store_registry = (
-        store_registry if store_registry is not None else build_store_registry()
+        store_registry if store_registry is not None else build_store_registry(settings)
     )
+    application.include_router(search_router)
 
     @application.get("/health", tags=["health"])
     async def health() -> dict[str, str]:

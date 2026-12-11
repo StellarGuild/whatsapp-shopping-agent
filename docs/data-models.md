@@ -2,7 +2,7 @@
 
 Implemented: 2026-12-11, Day 2 step 2. Source: `app/models/shopping.py`; import the public types from `app.models`.
 
-These are validated in-memory/API contracts, not database tables, search implementation, or an implemented search endpoint.
+These are validated in-memory/API contracts, not database tables or retrieval algorithms. The POST /search endpoint now uses them; see [API behavior](search-api.md).
 
 ## Types
 

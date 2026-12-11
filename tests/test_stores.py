@@ -46,7 +46,7 @@ class FakeAdapter(StoreAdapter):
 
 class StoreContractTests(unittest.IsolatedAsyncioTestCase):
     async def test_defaults_report_all_stores_unconfigured_not_zero_matches(self):
-        registry = build_store_registry()
+        registry = StoreRegistry()
         self.assertEqual({source.store for source in registry.statuses()}, set(Store))
         request = SearchRequest(query="mesa", country="AR")
         for store in Store:
@@ -127,6 +127,14 @@ class StoreContractTests(unittest.IsolatedAsyncioTestCase):
         first = registry.statuses()
         first[0].message = "External mutation"
         self.assertNotEqual(registry.statuses()[0].message, "External mutation")
+
+    def test_default_registry_configures_cetrogar_without_claiming_live_check(self):
+        registry = build_store_registry(Settings(_env_file=None))
+        self.assertEqual(registry.get("cetrogar").status().state, "available")
+        self.assertIsNone(registry.get("cetrogar").status().checked_at)
+        self.assertEqual(registry.get("fravega").status().state, "not_configured")
+        disabled = build_store_registry(Settings(_env_file=None, cetrogar_enabled=False))
+        self.assertEqual(disabled.get("cetrogar").status().state, "not_configured")
 
 
 if __name__ == "__main__":

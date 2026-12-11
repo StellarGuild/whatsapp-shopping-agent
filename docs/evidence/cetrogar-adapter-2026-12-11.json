@@ -1,0 +1,409 @@
+{
+  "checked_at": "2026-12-11T17:07:03.969854+00:00",
+  "results": [
+    {
+      "query": "auricular jbl",
+      "discovery": {
+        "source": {
+          "store": "cetrogar",
+          "state": "available",
+          "checked_at": "2026-12-11T17:07:09.177231Z",
+          "message": "Sitemap discovery completed."
+        },
+        "candidates": [
+          {
+            "id": "cetrogar:url:028d18f3a05125b8c7f15971",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/auricular-vincha-jbl-tune-780nc-negro-au3588/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:2172d1ac7d5ccf6089ee3553",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/auricular-jbl-wave-buds-2-blanco-au3587/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:2e4bc6c3621054ead06c81ee",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/auricular-vincha-jbl-live-780nc-beige-au3589/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:66eb238680d2efae020a79b6",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/auricular-vincha-jbl-live-780nc-negro-au3590/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:ebcb56b0a5e47dd77881ebfe",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/auricular-vincha-jbl-tune-730bt-blanco-au3595/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:bfaf8195e55728850ac0e244",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/auricular-vincha-jbl-tune-730bt-azul-au3596/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:1e56ae43342bde7ddce11d15",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/auricular-jbl-tune-720bt-violeta-au3591/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:0bf027d741a93b0888ae8c4c",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/auricular-jbl---wave--buds-2-negro-au3546/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:17516b6379d20729b5ad555e",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/auriculares-jbl-wave-beam-2-blanco-au3533/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:aecc7bc2011bc79d7c549fe9",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/auricular-jbl-tune-buds-2-negro-au3534/p",
+            "title_hint": null
+          }
+        ],
+        "warnings": [
+          "Keyword matching over bounded sitemap coverage; results are not exhaustive.",
+          "Candidates are not budget/feature-filtered or verified offers.",
+          "Sitemap URLs may be stale; product details require fresh retrieval."
+        ]
+      },
+      "offers": [
+        {
+          "id": "cetrogar:14105:1",
+          "store": "cetrogar",
+          "product": {
+            "id": "cetrogar:14105",
+            "title": "Auricular Vincha JBL Tune 780NC Negro",
+            "brand": "JBL",
+            "model": "JBL Tune780NC - Wireless Over Ear Headphones",
+            "category": "Tecnología",
+            "sku": "14105",
+            "variant": {
+              "Color": "Negro"
+            },
+            "specifications": {
+              "Material": [
+                "Plástico"
+              ],
+              "Bluetooth": [
+                "Sí"
+              ],
+              "Cancelación de ruido": [
+                "Sí"
+              ],
+              "Tipo de producto": [
+                "Auriculares"
+              ],
+              "Modelo": [
+                "JBL Tune780NC - Wireless Over Ear Headphones"
+              ],
+              "Color": [
+                "Negro"
+              ],
+              "Dimensiones": [
+                "20.5 x 5.6 x 22.3 cm"
+              ]
+            },
+            "image_url": null
+          },
+          "evidence": {
+            "source_url": "https://www.cetrogar.com.ar/auricular-vincha-jbl-tune-780nc-negro-au3588/p",
+            "retrieved_at": "2026-12-11T17:07:10.536498Z",
+            "method": "product_html",
+            "from_cache": false
+          },
+          "seller": "Cetrogar",
+          "price": {
+            "amount": "206999",
+            "currency": "ARS"
+          },
+          "availability": "in_stock",
+          "condition": "new",
+          "shipping_cost": null,
+          "destination_eligible": null,
+          "price_valid_until": "2027-01-01T02:59:59Z",
+          "limitations": [
+            "Availability is store-reported, not checkout verification.",
+            "Shipping cost and destination eligibility are unknown."
+          ]
+        }
+      ],
+      "detail_failures": []
+    },
+    {
+      "query": "heladera",
+      "discovery": {
+        "source": {
+          "store": "cetrogar",
+          "state": "available",
+          "checked_at": "2026-12-11T17:07:10.745070Z",
+          "message": "Cached sitemap discovery."
+        },
+        "candidates": [
+          {
+            "id": "cetrogar:url:f6d133665dc967b72b6397e6",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/heladera-midea-mdrt489mte01ad-340-l-no-frost-r-lb3949/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:a186f99cf80c2755945bc299",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/heladera-bgh-no-frost-inverter-inox-404l-9362/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:5847132d424eaaf83ae387bb",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/heladera-bgh-side-by-side-no-frost-inverter-inox-397l-9365/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:66e1ef8382d2e56d6703e824",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/heladera-bgh-top-mount-no-frost-inverter-inox-338l-9364/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:459af07296fa2b635c180647",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/heladera-bgh-side-by-side-no-frost-inverter-dark-inox-534l-9367/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:10293b4f384b9c69013f1db4",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/heladera-bgh-combi-no-frost-inox-312l-9361/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:92db7a9f57614bb6e1fba608",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/heladera-bgh-multidoor-no-frost-dual-inverter-dark-inox-402l-9366/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:d79a257d1430c0bc65f21581",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/heladera-bgh-no-frost-inverter-inox-312l-9363/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:a77b1c5bc334a63b630f925a",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/heladera-bgh-french-multidoor-no-frost-inverter-inox-393l-9418/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:68c2f31da7607451ccfbc877",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/heladera-no-frost-whirlpool-386-l-wrm42mb-blanca-inverter-lb4241/p",
+            "title_hint": null
+          }
+        ],
+        "warnings": [
+          "Keyword matching over bounded sitemap coverage; results are not exhaustive.",
+          "Candidates are not budget/feature-filtered or verified offers.",
+          "Sitemap URLs may be stale; product details require fresh retrieval."
+        ]
+      },
+      "offers": [
+        {
+          "id": "cetrogar:11399:1",
+          "store": "cetrogar",
+          "product": {
+            "id": "cetrogar:11399",
+            "title": "Heladera Midea MDRT489MTE01AD 340 lt No Frost",
+            "brand": "Midea",
+            "model": null,
+            "category": "Electrodomésticos",
+            "sku": "11399",
+            "variant": {
+              "Color": "Blanco"
+            },
+            "specifications": {
+              "Tecnología Inverter": [
+                "Sí"
+              ],
+              "Material": [
+                "Vidrio templado"
+              ],
+              "Capacidad total útil": [
+                "340 L"
+              ],
+              "Rango de capacidad en litros": [
+                "301 a 400"
+              ],
+              "Capacidad útil del congelador": [
+                "85 lt"
+              ],
+              "Capacidad útil del refrigerador": [
+                "255 lt"
+              ],
+              "Color": [
+                "Blanco"
+              ],
+              "Origen": [
+                "China"
+              ],
+              "Garantía del proveedor": [
+                "24 meses"
+              ]
+            },
+            "image_url": null
+          },
+          "evidence": {
+            "source_url": "https://www.cetrogar.com.ar/heladera-midea-mdrt489mte01ad-340-l-no-frost-r-lb3949/p",
+            "retrieved_at": "2026-12-11T17:07:13.471835Z",
+            "method": "product_html",
+            "from_cache": false
+          },
+          "seller": "Cetrogar",
+          "price": {
+            "amount": "1049999",
+            "currency": "ARS"
+          },
+          "availability": "in_stock",
+          "condition": "new",
+          "shipping_cost": null,
+          "destination_eligible": null,
+          "price_valid_until": "2026-12-17T02:59:59Z",
+          "limitations": [
+            "Availability is store-reported, not checkout verification.",
+            "Shipping cost and destination eligibility are unknown."
+          ]
+        }
+      ],
+      "detail_failures": []
+    },
+    {
+      "query": "silla",
+      "discovery": {
+        "source": {
+          "store": "cetrogar",
+          "state": "available",
+          "checked_at": "2026-12-11T17:07:13.681423Z",
+          "message": "Cached sitemap discovery."
+        },
+        "candidates": [
+          {
+            "id": "cetrogar:url:092912d49ed253464e48b353",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/set-2-sillas-de-comedor-cocina-madesa-4255-combo-x2-42555z2toxfk/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:b00793f90054ce5b02427b3e",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/set-2-sillas-de-comedor-cocina-madesa-4265-combo-x2-42565z2toxfk/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:de929ea283c8366baaecd142",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/juego-de-comedor-madesa-lia-mesa-con-2-sillas-mdja0200225zsim/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:94b57e10841ae92207d66dec",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/juego-de-comedor-madesa-brenda-mesa-con-4-sillas-mdja0400897gsim/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:f34f7efe4b24f544bc11ac8e",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/juego-de-comedor-mesa-con-4-sillas-madesa-oxford-karina-mdja0401397koxf/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:c4a9aec49129faa5f58671bd",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/juego-de-comedor-tapa-de-vidrio-circular-4-sillas-irene-mdja0401475zoxf/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:6e26184ee4b561ec193b40c7",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/juego-de-comedor-mesa-con-tapa-de-madera-4-sillas-ashley-tapizado-silver-mdja0401497ksl/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:24ad28a0cbfcc9663944f433",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/juego-de-comedor-madesa-vivi-mesa-con-2-sillas-mdja0200215zsim/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:5af4621dbf9aef553cbf47eb",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/juego-de-comedor-vic-mesa-con-tapa-de-madera-y-2-sillas-mdja0200455zsim/p",
+            "title_hint": null
+          },
+          {
+            "id": "cetrogar:url:230c4a88d45389779c93e155",
+            "store": "cetrogar",
+            "url": "https://www.cetrogar.com.ar/juego-de-comedor-mesa-tapa-de-madera-2-sillas-lidia-mdja0200535zsim/p",
+            "title_hint": null
+          }
+        ],
+        "warnings": [
+          "Keyword matching over bounded sitemap coverage; results are not exhaustive.",
+          "Candidates are not budget/feature-filtered or verified offers.",
+          "Sitemap URLs may be stale; product details require fresh retrieval."
+        ]
+      },
+      "offers": [
+        {
+          "id": "cetrogar:15710:madesa481",
+          "store": "cetrogar",
+          "product": {
+            "id": "cetrogar:15710",
+            "title": "Set 2 Sillas De Comedor Cocina Madesa 4255 Combo X2",
+            "brand": "Madesa",
+            "model": null,
+            "category": "Hogar y Jardín",
+            "sku": "15710",
+            "variant": {},
+            "specifications": {},
+            "image_url": null
+          },
+          "evidence": {
+            "source_url": "https://www.cetrogar.com.ar/set-2-sillas-de-comedor-cocina-madesa-4255-combo-x2-42555z2toxfk/p",
+            "retrieved_at": "2026-12-11T17:07:14.895217Z",
+            "method": "product_html",
+            "from_cache": false
+          },
+          "seller": "Madesa",
+          "price": {
+            "amount": "189919",
+            "currency": "ARS"
+          },
+          "availability": "in_stock",
+          "condition": "new",
+          "shipping_cost": null,
+          "destination_eligible": null,
+          "price_valid_until": "2027-12-11T16:23:43Z",
+          "limitations": [
+            "Availability is store-reported, not checkout verification.",
+            "Shipping cost and destination eligibility are unknown."
+          ]
+        }
+      ],
+      "detail_failures": []
+    }
+  ],
+  "status": "validated",
+  "completed_at": "2026-12-11T17:07:14.899708+00:00"
+}

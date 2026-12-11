@@ -7,8 +7,8 @@ Date: 2026-12-11.
 | 1 | Python/FastAPI application, dependency configuration, environment settings, health endpoint | Implemented; see README for setup and run instructions |
 | 2 | Shared product, offer, search, evidence, and source-status models | Implemented; see data-models.md |
 | 3 | Store adapter interface, source states, and registry | Implemented; see store-adapters.md |
-| 4 | Cetrogar adapter integration, caching, and bounded execution | Pending |
-| 5 | POST /search endpoint | Pending |
+| 4 | Cetrogar adapter integration, caching, and bounded execution | Implemented and live-checked; see cetrogar-adapter.md |
+| 5 | POST /search endpoint and bounded orchestration/filtering | Implemented and live-checked; see search-api.md |
 | 6 | Full backend verification and documentation | Pending; focused step-one checks are included now |
 
 The access probes remain standalone tools. Step one performs no store, WhatsApp, LLM, database, or queue operations. The health endpoint establishes process liveness, not integration readiness.
@@ -38,4 +38,22 @@ The access probes remain standalone tools. Step one performs no store, WhatsApp,
 - Eight new adapter/registry tests passed; the complete offline suite now has 26 passing tests.
 - Live Cetrogar behavior, retrieval deadlines/caching, and search orchestration remain pending.
 
-Steps one through three are complete. Next: integrate the concrete Cetrogar adapter, caching, and bounded execution (step four).
+## Step-four verification
+
+- Registered a concrete Cetrogar adapter using public sitemap keyword discovery and fresh product HTML details.
+- Added in-memory catalog/robots caching, concurrent-refresh protection, explicit country/disable behavior, safe URL/redirect policy, and request/deadline/response-size limits.
+- Mapped detail evidence into the shared models; unknown shipping/destination data remains null and prices preserve original currency/precision.
+- The live three-query check returned one priced offer each for headphones, refrigerators, and chairs. The second and third queries reused discovery cache; details stayed fresh. Evidence is saved in evidence/cetrogar-adapter-2026-12-11.json.
+- Adapter and regression checks run offline; Frávega/Mercado Libre access and the API search endpoint remain pending. See cetrogar-adapter.md for configurable limits and reproduction.
+- All 44 offline tests passed, including adapter bounds/cache/error checks; dependency consistency and saved-evidence sanitization checks passed.
+
+## Step-five verification
+
+- Added POST /search with validated request/response contracts and source-aware, store-interleaved detail retrieval.
+- Enforced original-currency/item-budget checks, stock/condition/mandatory-attribute rules, fresh evidence, deduplication, and conservative keyword relevance.
+- Added overall request deadlines, a shared outbound HTTP cap, and a shared detail-attempt limit; concurrent requests have isolated budgets.
+- Total-budget certainty is explicitly unsupported until complete checkout costs can be verified. Mixed currencies are never sorted by raw amounts; unknown delivery remains disclosed.
+- All 63 offline tests passed. A real local Uvicorn POST returned two fresh Cetrogar offers within 300,000 ARS and explicit unconfigured statuses for the other stores; evidence is saved in evidence/search-endpoint-2026-12-11.json.
+- The temporary test server was stopped. This is still keyword search, without LLM/WhatsApp or conversation persistence.
+
+Steps one through five are complete. Next: full backend verification and documentation review (step six).
